@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Login App Modern</title>
+
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 320px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+  }
+
+  input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #4facfe;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  button:hover {
+    background: #007bff;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  a {
+    display: block;
+    margin: 10px;
+    padding: 10px;
+    background: #28a745;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+
+  .logout {
+    background: red;
+  }
+
+  #error {
+    color: red;
+  }
+</style>
+
+</head>
+<body>
+
+<div class="container" id="loginBox">
+  <h2>Login</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <p id="error"></p>
+</div>
+
+<div class="container menu" id="menuBox">
+  <h2>Menu</h2>
+
+  <a href="https://drive.google.com/drive/folders/1AFKbkc7UmL9NJ-bch0qflk_w7ZM_J5N-?usp=sharing" target="_blank">
+    Google Drive
+  </a>
+
+  <a href="https://docs.google.com/spreadsheets/d/1fSv5H5mDxWG10VGn0M90oR5XyyEmyXYT6hkUUQS0wb0/edit?usp=sharing" target="_blank">
+    SOP APPAREL
+  </a>
+
+  <a href="https://www.instagram.com/norl4an/" target="_blank">
+    Instagram
+  </a>
+
+  <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<script>
+  // Cek login saat halaman dibuka
+  window.onload = function() {
+    if (localStorage.getItem("login") === "true") {
+      showMenu();
+    }
+  }
+
+  function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if (user === "admin" && pass === "bayu") {
+      localStorage.setItem("login", "true");
+      showMenu();
+    } else {
+      document.getElementById("error").innerText = "Username atau password salah!";
+    }
+  }
+
+  function showMenu() {
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("menuBox").style.display = "block";
+  }
+
+  function logout() {
+    localStorage.removeItem("login");
+    location.reload();
+  }
+</script>
+
+</body>
+</html>
